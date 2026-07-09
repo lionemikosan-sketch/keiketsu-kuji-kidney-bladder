@@ -1,236 +1,28 @@
-var points = [
-  {
-    id: "bl40",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "委中",
-    essentials: ["合土穴", "下合穴", "四総穴"],
-    cards: [
-      { prompt: "膀胱経の合土穴", category: "五兪穴" },
-      { prompt: "膀胱の下合穴", category: "下合穴" },
-      { prompt: "四総穴：腰背", category: "四総穴" },
-    ],
-  },
-  {
-    id: "bl39",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "委陽",
-    essentials: ["三焦の下合穴"],
-    cards: [{ prompt: "三焦の下合穴", category: "下合穴" }],
-  },
-  {
-    id: "bl55",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "合陽",
-    essentials: [],
-    cards: [],
-  },
-  {
-    id: "bl56",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "承筋",
-    essentials: [],
-    cards: [],
-  },
-  {
-    id: "bl57",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "承山",
-    essentials: [],
-    cards: [],
-  },
-  {
-    id: "bl58",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "飛揚",
-    essentials: ["絡穴"],
-    cards: [{ prompt: "膀胱経の絡穴", category: "五要穴" }],
-  },
-  {
-    id: "bl59",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "跗陽",
-    essentials: ["陽蹻脈の郄穴"],
-    cards: [{ prompt: "陽蹻脈の郄穴", category: "奇経郄穴" }],
-  },
-  {
-    id: "bl60",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "崑崙",
-    essentials: ["経火穴"],
-    cards: [{ prompt: "膀胱経の経火穴", category: "五兪穴" }],
-  },
-  {
-    id: "bl61",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "僕参",
-    essentials: [],
-    cards: [],
-  },
-  {
-    id: "bl62",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "申脈",
-    essentials: ["八脈交会穴", "陽蹻脈"],
-    cards: [{ prompt: "八脈交会穴：陽蹻脈", category: "八脈交会穴" }],
-  },
-  {
-    id: "bl63",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "金門",
-    essentials: ["郄穴"],
-    cards: [{ prompt: "膀胱経の郄穴", category: "五要穴" }],
-  },
-  {
-    id: "bl64",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "京骨",
-    essentials: ["原穴"],
-    cards: [{ prompt: "膀胱経の原穴", category: "五要穴" }],
-  },
-  {
-    id: "bl65",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "束骨",
-    essentials: ["兪木穴"],
-    cards: [{ prompt: "膀胱経の兪木穴", category: "五兪穴" }],
-  },
-  {
-    id: "bl66",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "足通谷",
-    essentials: ["滎水穴"],
-    cards: [{ prompt: "膀胱経の滎水穴", category: "五兪穴" }],
-  },
-  {
-    id: "bl67",
-    scope: "bladder",
-    meridian: "足の太陽膀胱経",
-    shortMeridian: "膀胱経",
-    name: "至陰",
-    essentials: ["井金穴"],
-    cards: [{ prompt: "膀胱経の井金穴", category: "五兪穴" }],
-  },
-  {
-    id: "ki1",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "湧泉",
-    essentials: ["井木穴"],
-    cards: [{ prompt: "腎経の井木穴", category: "五兪穴" }],
-  },
-  {
-    id: "ki2",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "然谷",
-    essentials: ["滎火穴"],
-    cards: [{ prompt: "腎経の滎火穴", category: "五兪穴" }],
-  },
-  {
-    id: "ki3",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "太渓",
-    essentials: ["兪土穴", "原穴"],
-    cards: [
-      { prompt: "腎経の兪土穴", category: "五兪穴" },
-      { prompt: "腎経の原穴", category: "五要穴" },
-    ],
-  },
-  {
-    id: "ki4",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "大鍾",
-    essentials: ["絡穴"],
-    cards: [{ prompt: "腎経の絡穴", category: "五要穴" }],
-  },
-  {
-    id: "ki5",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "水泉",
-    essentials: ["郄穴"],
-    cards: [{ prompt: "腎経の郄穴", category: "五要穴" }],
-  },
-  {
-    id: "ki6",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "照海",
-    essentials: ["八脈交会穴", "陰蹻脈"],
-    cards: [{ prompt: "八脈交会穴：陰蹻脈", category: "八脈交会穴" }],
-  },
-  {
-    id: "ki7",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "復溜",
-    essentials: ["経金穴"],
-    cards: [{ prompt: "腎経の経金穴", category: "五兪穴" }],
-  },
-  {
-    id: "ki8",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "交信",
-    essentials: ["陰蹻脈の郄穴"],
-    cards: [{ prompt: "陰蹻脈の郄穴", category: "奇経郄穴" }],
-  },
-  {
-    id: "ki9",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "築賓",
-    essentials: ["陰維脈の郄穴"],
-    cards: [{ prompt: "陰維脈の郄穴", category: "奇経郄穴" }],
-  },
-  {
-    id: "ki10",
-    scope: "kidney",
-    meridian: "足の少陰腎経",
-    shortMeridian: "腎経",
-    name: "陰谷",
-    essentials: ["合水穴"],
-    cards: [{ prompt: "腎経の合水穴", category: "五兪穴" }],
-  },
+var cards = [
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "委中", prompt: "膀胱経の合土穴", category: "五兪穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "委中", prompt: "膀胱の下合穴", category: "下合穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "委中", prompt: "四総穴：腰背", category: "四総穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "委陽", prompt: "三焦の下合穴", category: "下合穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "飛揚", prompt: "膀胱経の絡穴", category: "五要穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "跗陽", prompt: "陽蹻脈の郄穴", category: "奇経郄穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "崑崙", prompt: "膀胱経の経火穴", category: "五兪穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "申脈", prompt: "八脈交会穴：陽蹻脈", category: "八脈交会穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "金門", prompt: "膀胱経の郄穴", category: "五要穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "京骨", prompt: "膀胱経の原穴", category: "五要穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "束骨", prompt: "膀胱経の兪木穴", category: "五兪穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "足通谷", prompt: "膀胱経の滎水穴", category: "五兪穴" },
+  { scope: "bladder", meridian: "足の太陽膀胱経", shortMeridian: "膀胱経", point: "至陰", prompt: "膀胱経の井金穴", category: "五兪穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "湧泉", prompt: "腎経の井木穴", category: "五兪穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "然谷", prompt: "腎経の滎火穴", category: "五兪穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "太渓", prompt: "腎経の兪土穴", category: "五兪穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "太渓", prompt: "腎経の原穴", category: "五要穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "大鍾", prompt: "腎経の絡穴", category: "五要穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "水泉", prompt: "腎経の郄穴", category: "五要穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "照海", prompt: "八脈交会穴：陰蹻脈", category: "八脈交会穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "復溜", prompt: "腎経の経金穴", category: "五兪穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "交信", prompt: "陰蹻脈の郄穴", category: "奇経郄穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "築賓", prompt: "陰維脈の郄穴", category: "奇経郄穴" },
+  { scope: "kidney", meridian: "足の少陰腎経", shortMeridian: "腎経", point: "陰谷", prompt: "腎経の合水穴", category: "五兪穴" },
 ];
 
 var drawSize = 9;
@@ -245,41 +37,14 @@ var drawButton = document.querySelector("#drawButton");
 var answerButton = document.querySelector("#answerButton");
 var statusText = document.querySelector("#statusText");
 var scoreText = document.querySelector("#scoreText");
-var selectedPrompt = document.querySelector("#selectedPrompt");
-var selectedAnswer = document.querySelector("#selectedAnswer");
-var selectedMeridian = document.querySelector("#selectedMeridian");
-var selectedEssentials = document.querySelector("#selectedEssentials");
-var pointTable = document.querySelector("#pointTable");
-var listSummary = document.querySelector("#listSummary");
 var scopeFilters = document.querySelector("#scopeFilters");
 
-function buildDeck(scope) {
-  var filteredPoints = filterPoints(scope);
-  var deck = [];
-  for (var i = 0; i < filteredPoints.length; i += 1) {
-    var point = filteredPoints[i];
-    for (var j = 0; j < point.cards.length; j += 1) {
-      deck.push({
-        id: point.id + "-" + j,
-        prompt: point.cards[j].prompt,
-        category: point.cards[j].category,
-        point: point.name,
-        meridian: point.meridian,
-        shortMeridian: point.shortMeridian,
-        essentials: point.essentials,
-        scope: point.scope,
-      });
-    }
-  }
-  return deck;
-}
-
-function filterPoints(scope) {
+function filterCards(scope) {
   if (scope === "all") {
-    return points.slice();
+    return cards.slice();
   }
-  return points.filter(function (point) {
-    return point.scope === scope;
+  return cards.filter(function (card) {
+    return card.scope === scope;
   });
 }
 
@@ -295,15 +60,14 @@ function shuffle(items) {
 }
 
 function drawCards() {
-  var deck = buildDeck(currentScope);
-  currentDraw = shuffle(deck).slice(0, Math.min(drawSize, deck.length));
+  currentDraw = shuffle(filterCards(currentScope)).slice(0, drawSize);
   openedCards = {};
   selectedCard = null;
   answerVisible = false;
   renderCards();
-  renderResult();
   updateScore();
   statusText.textContent = "好きなくじを1枚引いてください。";
+  answerButton.textContent = "回答を見る";
   answerButton.disabled = true;
 }
 
@@ -319,7 +83,7 @@ function createCard(card, index) {
   button.className = "card";
   button.type = "button";
   button.setAttribute("aria-label", String(index + 1) + "番のくじ");
-  button.dataset.cardId = card.id;
+  button.dataset.cardId = card.scope + "-" + index + "-" + card.prompt;
 
   var inner = document.createElement("span");
   inner.className = "card-inner";
@@ -380,8 +144,8 @@ function createCorner(left, right) {
 }
 
 function selectCard(card, button) {
-  if (!openedCards[card.id]) {
-    openedCards[card.id] = true;
+  if (!openedCards[button.dataset.cardId]) {
+    openedCards[button.dataset.cardId] = true;
   }
 
   var selectedButtons = document.querySelectorAll(".card.is-selected");
@@ -390,61 +154,16 @@ function selectCard(card, button) {
   }
 
   button.classList.add("is-flipped", "is-selected");
-  button.setAttribute("aria-label", card.prompt);
   selectedCard = card;
   answerVisible = false;
   answerButton.disabled = false;
-  renderResult();
+  answerButton.textContent = "回答を見る";
   updateScore();
-  statusText.textContent = "要穴が出ました。";
-}
-
-function renderResult() {
-  if (!selectedCard) {
-    selectedPrompt.textContent = "未選択";
-    selectedAnswer.textContent = "？";
-    selectedMeridian.textContent = "-";
-    selectedEssentials.textContent = "-";
-    return;
-  }
-
-  selectedPrompt.textContent = selectedCard.prompt;
-  selectedMeridian.textContent = selectedCard.meridian;
-  selectedEssentials.textContent = selectedCard.essentials.join("、");
-  selectedAnswer.textContent = answerVisible ? selectedCard.point : "？";
+  statusText.textContent = card.prompt;
 }
 
 function updateScore() {
   scoreText.textContent = Object.keys(openedCards).length + " / " + currentDraw.length;
-}
-
-function renderPointTable() {
-  var filteredPoints = filterPoints(currentScope);
-  pointTable.replaceChildren();
-
-  for (var i = 0; i < filteredPoints.length; i += 1) {
-    var point = filteredPoints[i];
-    var tr = document.createElement("tr");
-    tr.appendChild(tableCell(point.shortMeridian));
-    tr.appendChild(tableCell(point.name));
-
-    var essentialText = point.essentials.length ? point.essentials.join("、") : "要穴なし";
-    var essentialCell = tableCell(essentialText);
-    if (!point.essentials.length) {
-      essentialCell.className = "empty-essential";
-    }
-    tr.appendChild(essentialCell);
-    pointTable.appendChild(tr);
-  }
-
-  var deckCount = buildDeck(currentScope).length;
-  listSummary.textContent = filteredPoints.length + "穴・出題" + deckCount + "枚";
-}
-
-function tableCell(text) {
-  var td = document.createElement("td");
-  td.textContent = text;
-  return td;
 }
 
 function setScope(scope) {
@@ -453,7 +172,6 @@ function setScope(scope) {
   for (var i = 0; i < buttons.length; i += 1) {
     buttons[i].classList.toggle("is-active", buttons[i].dataset.scope === scope);
   }
-  renderPointTable();
   drawCards();
 }
 
@@ -472,7 +190,7 @@ answerButton.addEventListener("click", function () {
     return;
   }
   answerVisible = true;
-  renderResult();
+  answerButton.textContent = "答え：" + selectedCard.point + "（" + selectedCard.shortMeridian + "）";
   statusText.textContent = "回答を表示しました。";
 });
 
@@ -484,5 +202,4 @@ scopeFilters.addEventListener("click", function (event) {
   setScope(button.dataset.scope);
 });
 
-renderPointTable();
 drawCards();
