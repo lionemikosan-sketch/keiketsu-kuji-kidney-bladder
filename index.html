@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>膀胱経・腎経 要穴くじ</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">足の太陽膀胱経・足の少陰腎経</p>
+          <h1 id="app-title">要穴くじ</h1>
+        </div>
+        <button class="reset-button" id="drawButton" type="button" aria-label="くじを引きなおす">
+          <span aria-hidden="true">↻</span>
+          引きなおす
+        </button>
+      </header>
+
+      <section class="toolbar" aria-label="出題範囲">
+        <div class="segmented" id="scopeFilters" role="group" aria-label="経絡フィルタ">
+          <button class="segment is-active" type="button" data-scope="all">全部</button>
+          <button class="segment" type="button" data-scope="bladder">膀胱経</button>
+          <button class="segment" type="button" data-scope="kidney">腎経</button>
+        </div>
+        <p class="status" id="statusText" aria-live="polite">好きなくじを1枚引いてください。</p>
+        <p class="score" id="scoreText">0 / 9</p>
+      </section>
+
+      <section class="work-area">
+        <section class="lottery" aria-label="要穴くじ">
+          <div class="card-grid" id="cardGrid"></div>
+          <div class="answer-actions">
+            <button class="answer-button" id="answerButton" type="button" disabled>
+              <span aria-hidden="true">◎</span>
+              回答を見る
+            </button>
+          </div>
+        </section>
+
+        <aside class="result-panel" aria-live="polite" aria-label="選択中のくじ">
+          <div>
+            <p class="panel-label">出た要穴</p>
+            <p class="panel-main" id="selectedPrompt">未選択</p>
+          </div>
+          <div>
+            <p class="panel-label">対応する経穴</p>
+            <p class="answer-main" id="selectedAnswer">？</p>
+          </div>
+          <dl class="result-meta">
+            <div>
+              <dt>経絡</dt>
+              <dd id="selectedMeridian">-</dd>
+            </div>
+            <div>
+              <dt>同じ経穴の要穴</dt>
+              <dd id="selectedEssentials">-</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="reference-area" aria-label="確認用資料">
+        <div class="diagram-strip">
+          <figure>
+            <img src="./assets/bladder.png" alt="足の太陽膀胱経の取穴図" />
+            <figcaption>足の太陽膀胱経</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/kidney.png" alt="足の少陰腎経の取穴図" />
+            <figcaption>足の少陰腎経</figcaption>
+          </figure>
+        </div>
+
+        <section class="point-list" aria-label="経穴と要穴の一覧">
+          <div class="list-heading">
+            <h2>経穴と要穴</h2>
+            <p id="listSummary">PDF範囲の25穴</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">経絡</th>
+                  <th scope="col">経穴</th>
+                  <th scope="col">要穴</th>
+                </tr>
+              </thead>
+              <tbody id="pointTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
